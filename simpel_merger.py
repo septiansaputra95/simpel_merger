@@ -128,21 +128,18 @@ def find_page(texts: list[str], words: tuple[str, ...], start: int = 0) -> Optio
     return None
 
 
-def output_has_required_order(path: Path, expected_pages: int) -> bool:
+def output_has_required_order(path: Path, expected_pages: int, require_triage: bool = True) -> bool:
     """Check an existing output before deciding whether it may be reused."""
     try:
         with fitz.open(path) as document:
             if document.page_count != expected_pages:
                 return False
             texts = [normalized(page.get_text("text") or "") for page in document]
-        markers = [
-            ("SURAT ELEGIBILITAS PESERTA", "SURAT ELEGIBILTAS PESERTA"),
-            ("SURAT PERMINTAAN RAWAT INAP",),
-            ("EPISODE INFORMATION", "KESIMPULAN TRIASE", "DISKRIMINATOR FISIOLOGIS PASIEN ANAK"),
-            ("RINGKASAN PASIEN PULANG",),
-            ("DETAIL TAGIHAN INPATIENT",),
-            ("DICETAK OLEH",),
-        ]
+        markers = [("SURAT ELEGIBILITAS PESERTA", "SURAT ELEGIBILTAS PESERTA"),
+                   ("SURAT PERMINTAAN RAWAT INAP",)]
+        if require_triage:
+            markers.append(("EPISODE INFORMATION", "KESIMPULAN TRIASE", "DISKRIMINATOR FISIOLOGIS PASIEN ANAK"))
+        markers.extend([("RINGKASAN PASIEN PULANG",), ("DETAIL TAGIHAN INPATIENT",), ("DICETAK OLEH",)])
         positions = []
         for choices in markers:
             position = next((i for i, text in enumerate(texts) if any(choice in text for choice in choices)), None)
@@ -262,17 +259,23 @@ def process_patient(patient_dir: Path) -> PatientReport:
     report.ok("Folder detected")
     logging.info("Processing patient folder %s", patient_dir.name)
     source_345 = patient_dir / "345.pdf"
-    source_2 = patient_dir / "2.pdf"
+    source_2_files = sorted(
+        (path for path in patient_dir.iterdir()
+         if path.is_file() and path.suffix.lower() == ".pdf" and path.stem.casefold() == "2"),
+        key=lambda path: path.name.casefold(),
+    )
     if not source_345.is_file():
         report.skip("bukan folder pasien: 345.pdf tidak ditemukan")
         logging.info("Skipped %s: 345.pdf not found", patient_dir.name)
         return report
     report.ok("345.pdf found")
-    if not source_2.is_file():
-        report.skip("2.pdf tidak ditemukan; folder dilewati tanpa mencari triage")
-        logging.info("Skipped %s: required 2.pdf not found", patient_dir.name)
-        return report
-    report.ok("2.pdf found")
+    if source_2_files:
+        report.ok(f"PDF bernama dasar 2 ditemukan: {[path.name for path in source_2_files]}")
+        logging.info("Patient %s found base-name-2 PDFs: %s", patient_dir.name,
+                     [path.name for path in source_2_files])
+    else:
+        report.warning("PDF bernama dasar 2 tidak ditemukan; merger dilanjutkan tanpa halaman dari file 2")
+        logging.warning("Patient %s has no PDF with base name 2; continuing without it", patient_dir.name)
 
     images = rename_images(patient_dir, report)
     convert_images(patient_dir, images, report)
@@ -285,16 +288,18 @@ def process_patient(patient_dir: Path) -> PatientReport:
     final_root = ROOT_DIR / f"{patient_dir.name}.pdf"
     try:
         main_reader, main_texts = scan_pdf(source_345, report)
-        reader_2 = None
-        texts_2: list[str] = []
-        if source_2:
+        docs_2: list[tuple[Path, PdfReader, list[str]]] = []
+        for source_2 in source_2_files:
             reader_2, texts_2 = scan_pdf(source_2, report)
+            docs_2.append((source_2, reader_2, texts_2))
+            logging.info("Patient %s PDF %s contains %d pages", patient_dir.name,
+                         source_2.name, len(reader_2.pages))
         support = collect_supporting(patient_dir, final_inside, report)
 
         # Keep each source page as one record and move selected ranges without duplication.
         records = [(main_reader, i, text) for i, text in enumerate(main_texts)]
         auxiliary: list[tuple[PdfReader, int, str, str]] = []
-        if reader_2:
+        for source_2, reader_2, texts_2 in docs_2:
             auxiliary.extend((reader_2, i, text, source_2.name) for i, text in enumerate(texts_2))
         support_page_keys: set[tuple[int, int]] = set()
         for path, reader, texts in support:
@@ -355,7 +360,9 @@ def process_patient(patient_dir: Path) -> PatientReport:
 
         # Triage often spans several pages. Treat 2.pdf as the complete triage packet
         # when its first page identifies an episode and its later pages contain triage fields.
-        triage_record = next((e for e in auxiliary if any(normalized(k) in normalized(e[2]) for k in KEYWORDS["triage"])), None)
+        source_2_reader_ids = {id(reader) for _, reader, _ in docs_2}
+        triage_record = next((e for e in auxiliary if id(e[0]) in source_2_reader_ids
+                              and any(normalized(k) in normalized(e[2]) for k in KEYWORDS["triage"])), None)
         triage_reader = triage_record[0] if triage_record else None
         triage_main = [i for i, t in enumerate(main_texts) if any(normalized(k) in normalized(t) for k in KEYWORDS["triage"])]
         if triage_main:
@@ -364,28 +371,31 @@ def process_patient(patient_dir: Path) -> PatientReport:
                     ordered.append(records[i]); used_main.add(i)
             report.ok("Triage identified")
         elif triage_reader:
-            for entry in auxiliary:
-                if entry[0] is triage_reader and (entry[3] == "2.pdf" or any(normalized(k) in normalized(entry[2]) for k in KEYWORDS["triage"])):
-                    ordered.append((entry[0], entry[1], entry[2]))
-                    used_aux.add((id(entry[0]), entry[1]))
+            # Its pages are placed as one complete packet immediately before the summary.
             report.ok("Triage identified")
         else:
-            report.error("Halaman triage tidak ditemukan")
+            if source_2_files:
+                report.error("Halaman triage tidak ditemukan pada file bernama dasar 2")
+            else:
+                report.warning("File bernama dasar 2 tidak tersedia; deteksi triage dari file tersebut dilewati")
 
         if summary is None:
             report.error("Ringkasan Pasien Pulang tidak ditemukan")
         else:
             report.ok("Ringkasan Pasien Pulang identified")
 
-        # Place all non-special 2.pdf pages before the discharge summary as specified.
-        if reader_2 and summary is not None:
-            for i, text in enumerate(texts_2):
-                key = (id(reader_2), i)
-                if key not in used_aux:
-                    ordered.append((reader_2, i, text)); used_aux.add(key)
-
-        # Preserve every remaining 345.pdf page in its original order.
+        # Preserve main PDF order, inserting every base-name-2 page immediately before the summary.
         for i, record in enumerate(records):
+            if i == summary and source_2_files:
+                for _, reader_2, texts_2 in docs_2:
+                    for page_index, text in enumerate(texts_2):
+                        key = (id(reader_2), page_index)
+                        if key not in used_aux:
+                            ordered.append((reader_2, page_index, text))
+                            used_aux.add(key)
+                logging.info("Patient %s inserted %d pages from base-name-2 PDFs before summary page %d",
+                             patient_dir.name, sum(len(reader.pages) for _, reader, _ in docs_2), i + 1)
+                report.ok(f"{sum(len(reader.pages) for _, reader, _ in docs_2)} halaman file 2 disisipkan sebelum ringkasan halaman {i + 1}")
             if i not in used_main and not (bill_start is not None and bill_end is not None and bill_start <= i <= bill_end):
                 ordered.append(record)
 
@@ -426,7 +436,8 @@ def process_patient(patient_dir: Path) -> PatientReport:
             return report
 
         existing = [path for path in (final_inside, final_root) if path.exists()]
-        if existing and all(output_has_required_order(path, expected_pages) for path in existing):
+        require_triage = bool(source_2_files or triage_main)
+        if existing and all(output_has_required_order(path, expected_pages, require_triage) for path in existing):
             if not final_inside.exists() and final_root.exists():
                 shutil.copy2(final_root, final_inside)
             if not final_root.exists() and final_inside.exists():
