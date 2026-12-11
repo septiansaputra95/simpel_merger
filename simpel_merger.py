@@ -28,8 +28,15 @@ try:
 except ImportError:
     pytesseract = None
 
-ROOT_DIR = Path(__file__).resolve().parent
-LOG_PATH = ROOT_DIR / "simpel_merger.log"
+if getattr(sys, "frozen", False):
+    APP_DIR = Path(sys.executable).resolve().parent
+else:
+    APP_DIR = Path(__file__).resolve().parent
+
+# Python runs process folders beside the script. A frozen app prefers the
+# current data directory when it contains patient folders, then its own folder.
+ROOT_DIR = APP_DIR
+LOG_PATH = APP_DIR / "simpel_merger.log"
 OUTPUT_DIR_NAMES = {"output", "outputs", "temp", "tmp", "temporary", "__pycache__", "venv"}
 SYSTEM_DIR_NAMES = {".git", ".codex", ".agents", ".aws", ".idea", ".vscode", "docs"}
 KEYWORDS = {
@@ -553,7 +560,30 @@ def patient_folders() -> list[Path]:
     return folders
 
 
+def resolve_root_dir() -> Path:
+    """Resolve the patient-data directory without depending on launch location."""
+    if not getattr(sys, "frozen", False):
+        return APP_DIR
+
+    current_dir = Path.cwd().resolve()
+
+    def contains_patient_folder(directory: Path) -> bool:
+        try:
+            return any(child.is_dir() and (child / "345.pdf").is_file() for child in directory.iterdir())
+        except OSError:
+            return False
+
+    if contains_patient_folder(current_dir):
+        return current_dir
+    if contains_patient_folder(APP_DIR):
+        return APP_DIR
+    if contains_patient_folder(APP_DIR.parent):
+        return APP_DIR.parent
+    return current_dir
+
+
 def main() -> int:
+    global ROOT_DIR
     started_at = time.perf_counter()
     try:
         logging.basicConfig(
@@ -561,6 +591,9 @@ def main() -> int:
             format="%(asctime)s %(levelname)s %(message)s", encoding="utf-8",
         )
         logging.info("SIMPEL MERGER started")
+        ROOT_DIR = resolve_root_dir()
+        logging.info("Application directory: %s", APP_DIR)
+        logging.info("Patient data directory: %s", ROOT_DIR)
         folders = patient_folders()
         logging.info("Patient folders discovered: %d", len(folders))
         print(f"Total folder pasien: {len(folders)}")

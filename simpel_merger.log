@@ -4982,3 +4982,16 @@ pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it
 2026-12-10 16:30:41,566 INFO Patient 0174R0141226V000354 rizki dwi ardi summary page found at 3
 2026-12-10 16:30:41,615 INFO Patient 0174R0141226V000354 rizki dwi ardi completed successfully
 2026-12-10 16:30:41,615 INFO SIMPEL MERGER finished | Total execution time: 1.70 seconds
+2026-12-11 08:49:58,814 INFO SIMPEL MERGER started
+2026-12-11 08:49:58,814 INFO Application directory: /home/itsupport/aplikasi/simpel_merger
+2026-12-11 08:49:58,814 INFO Patient data directory: /home/itsupport/aplikasi/simpel_merger
+2026-12-11 08:49:58,814 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-11 08:49:58,814 INFO Skipped root folder .aws: excluded application/system directory
+2026-12-11 08:49:58,814 INFO Skipped root folder venv: excluded application/system directory
+2026-12-11 08:49:58,814 INFO Skipped root folder .git: excluded application/system directory
+2026-12-11 08:49:58,815 INFO Skipped root folder .codex: excluded application/system directory
+2026-12-11 08:49:58,815 INFO Skipped root folder docs: excluded application/system directory
+2026-12-11 08:49:58,815 INFO Skipped root folder .agents: excluded application/system directory
+2026-12-11 08:49:58,815 INFO Patient folders discovered: []
+2026-12-11 08:49:58,815 INFO Patient folders discovered: 0
+2026-12-11 08:49:58,815 INFO SIMPEL MERGER finished | Total execution time: 0.00 seconds
