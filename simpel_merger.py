@@ -9,6 +9,8 @@ import re
 import shutil
 import sys
 import tempfile
+import time
+import filecmp
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -38,12 +40,6 @@ KEYWORDS = {
     "billing": ("DETAIL TAGIHAN INPATIENT",),
     "total": ("TOTAL TRANSAKSI",),
 }
-
-logging.basicConfig(
-    filename=LOG_PATH, level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(message)s", encoding="utf-8",
-)
-
 
 @dataclass
 class PatientReport:
@@ -233,13 +229,16 @@ def convert_images(patient_dir: Path, images: list[Path], report: PatientReport)
     return converted_pdfs
 
 
-def collect_supporting(patient_dir: Path, output_path: Path, report: PatientReport):
+def collect_supporting(patient_dir: Path, output_path: Path, report: PatientReport,
+                       excluded_paths: Optional[set[Path]] = None):
     """Load all eligible 4*.pdf support documents in deterministic order."""
     docs: list[tuple[Path, PdfReader, list[str]]] = []
+    excluded_paths = excluded_paths or set()
     paths = sorted(
         (path for path in patient_dir.iterdir()
          if path.is_file() and path.suffix.lower() == ".pdf"
-         and path.name.startswith("4") and path != output_path and not path.name.startswith(".simpel-")),
+         and path.name.startswith("4") and path != output_path and path not in excluded_paths
+         and not path.name.startswith(".simpel-")),
         key=lambda item: item.name.casefold(),
     )
     report.ok(f"PDF dokumen penunjang berawalan 4 ditemukan: {[path.name for path in paths]}")
@@ -252,6 +251,49 @@ def collect_supporting(patient_dir: Path, output_path: Path, report: PatientRepo
             report.error(f"PDF rusak/tidak dapat dibaca ({path.name}): {exc}")
             logging.exception("Patient %s failed reading support PDF %s", patient_dir.name, path.name)
     return docs
+
+
+def prepare_working_pdf(source_pdf: Path, working_pdf: Path, final_pdf: Path,
+                        report: PatientReport) -> Optional[Path]:
+    """Create a validated, dynamically named copy of 345.pdf for the merge."""
+    if working_pdf.exists():
+        if filecmp.cmp(source_pdf, working_pdf, shallow=False):
+            report.ok(f"PDF kerja tervalidasi dan dipakai: {working_pdf.name}")
+            logging.info("Patient %s reusing byte-identical working copy %s", source_pdf.parent.name, working_pdf.name)
+            return working_pdf
+        if working_pdf == final_pdf:
+            # In folders without spaces, the required working name is also the final output.
+            # Keep an existing final intact and read the untouched source for this run.
+            report.ok(f"PDF kerja sama dengan output final yang sudah ada; sumber 345.pdf dipakai: {source_pdf.name}")
+            logging.info("Patient %s working path is existing final output; reading source %s",
+                         source_pdf.parent.name, source_pdf.name)
+            return source_pdf
+        report.error(f"Konflik PDF kerja: {working_pdf.name} sudah ada dan berbeda dari 345.pdf; tidak ditimpa")
+        logging.error("Patient %s working PDF conflict at %s", source_pdf.parent.name, working_pdf)
+        return None
+
+    fd, temp_name = tempfile.mkstemp(prefix=".simpel-work-", suffix=".pdf", dir=source_pdf.parent)
+    os.close(fd)
+    temp_path = Path(temp_name)
+    try:
+        shutil.copy2(source_pdf, temp_path)
+        source_reader = PdfReader(str(source_pdf), strict=False)
+        copied_reader = PdfReader(str(temp_path), strict=True)
+        if source_reader.is_encrypted or copied_reader.is_encrypted:
+            raise ValueError("PDF sumber atau salinan terenkripsi")
+        if len(source_reader.pages) != len(copied_reader.pages) or not filecmp.cmp(source_pdf, temp_path, shallow=False):
+            raise ValueError("Validasi salinan 345.pdf gagal")
+        os.chmod(temp_path, 0o644)
+        os.replace(temp_path, working_pdf)
+        report.ok(f"345.pdf disalin sebagai PDF kerja: {working_pdf.name}")
+        logging.info("Patient %s copied %s to working PDF %s", source_pdf.parent.name, source_pdf.name, working_pdf.name)
+        return working_pdf
+    except Exception as exc:
+        report.error(f"Gagal menyiapkan PDF kerja dari {source_pdf.name}: {exc}")
+        logging.exception("Patient %s failed preparing working PDF", source_pdf.parent.name)
+        return None
+    finally:
+        temp_path.unlink(missing_ok=True)
 
 
 def process_patient(patient_dir: Path) -> PatientReport:
@@ -277,6 +319,14 @@ def process_patient(patient_dir: Path) -> PatientReport:
         report.warning("PDF bernama dasar 2 tidak ditemukan; merger dilanjutkan tanpa halaman dari file 2")
         logging.warning("Patient %s has no PDF with base name 2; continuing without it", patient_dir.name)
 
+    output_base = patient_dir.name.split(" ", 1)[0]
+    working_pdf = patient_dir / f"{output_base}.pdf"
+    final_inside = patient_dir / f"{output_base}.pdf"
+    final_root = ROOT_DIR / f"{output_base}.pdf"
+    main_pdf = prepare_working_pdf(source_345, working_pdf, final_inside, report)
+    if main_pdf is None:
+        return report
+
     images = rename_images(patient_dir, report)
     convert_images(patient_dir, images, report)
     if any("Konversi gambar gagal" in e for e in report.errors):
@@ -284,17 +334,15 @@ def process_patient(patient_dir: Path) -> PatientReport:
     if any("Konflik" in e or "Gagal rename" in e for e in report.errors):
         return report
 
-    final_inside = patient_dir / f"{patient_dir.name}.pdf"
-    final_root = ROOT_DIR / f"{patient_dir.name}.pdf"
     try:
-        main_reader, main_texts = scan_pdf(source_345, report)
+        main_reader, main_texts = scan_pdf(main_pdf, report)
         docs_2: list[tuple[Path, PdfReader, list[str]]] = []
         for source_2 in source_2_files:
             reader_2, texts_2 = scan_pdf(source_2, report)
             docs_2.append((source_2, reader_2, texts_2))
             logging.info("Patient %s PDF %s contains %d pages", patient_dir.name,
                          source_2.name, len(reader_2.pages))
-        support = collect_supporting(patient_dir, final_inside, report)
+        support = collect_supporting(patient_dir, final_inside, report, {working_pdf})
 
         # Keep each source page as one record and move selected ranges without duplication.
         records = [(main_reader, i, text) for i, text in enumerate(main_texts)]
@@ -326,9 +374,11 @@ def process_patient(patient_dir: Path) -> PatientReport:
         used_main: set[int] = set()
         used_aux: set[tuple[int, int]] = set()
         ordered: list[tuple[PdfReader, int, str]] = []
+        source_2_reader_ids = {id(reader) for _, reader, _ in docs_2}
 
         def aux_match(words: tuple[str, ...]) -> Optional[tuple[PdfReader, int, str, str]]:
-            return next((entry for entry in auxiliary if any(normalized(k) in normalized(entry[2]) for k in words)), None)
+            return next((entry for entry in auxiliary if id(entry[0]) not in source_2_reader_ids
+                         and any(normalized(k) in normalized(entry[2]) for k in words)), None)
 
         if sep is not None:
             ordered.append(records[sep]); used_main.add(sep)
@@ -360,7 +410,6 @@ def process_patient(patient_dir: Path) -> PatientReport:
 
         # Triage often spans several pages. Treat 2.pdf as the complete triage packet
         # when its first page identifies an episode and its later pages contain triage fields.
-        source_2_reader_ids = {id(reader) for _, reader, _ in docs_2}
         triage_record = next((e for e in auxiliary if id(e[0]) in source_2_reader_ids
                               and any(normalized(k) in normalized(e[2]) for k in KEYWORDS["triage"])), None)
         triage_reader = triage_record[0] if triage_record else None
@@ -382,9 +431,11 @@ def process_patient(patient_dir: Path) -> PatientReport:
         if summary is None:
             report.error("Ringkasan Pasien Pulang tidak ditemukan")
         else:
-            report.ok("Ringkasan Pasien Pulang identified")
+            report.ok(f"Ringkasan Pasien Pulang ditemukan pada halaman {summary + 1}")
+            logging.info("Patient %s summary page found at %s", patient_dir.name, summary + 1)
 
         # Preserve main PDF order, inserting every base-name-2 page immediately before the summary.
+        inserted_2_count = 0
         for i, record in enumerate(records):
             if i == summary and source_2_files:
                 for _, reader_2, texts_2 in docs_2:
@@ -393,9 +444,10 @@ def process_patient(patient_dir: Path) -> PatientReport:
                         if key not in used_aux:
                             ordered.append((reader_2, page_index, text))
                             used_aux.add(key)
+                            inserted_2_count += 1
                 logging.info("Patient %s inserted %d pages from base-name-2 PDFs before summary page %d",
-                             patient_dir.name, sum(len(reader.pages) for _, reader, _ in docs_2), i + 1)
-                report.ok(f"{sum(len(reader.pages) for _, reader, _ in docs_2)} halaman file 2 disisipkan sebelum ringkasan halaman {i + 1}")
+                             patient_dir.name, inserted_2_count, i + 1)
+                report.ok(f"{inserted_2_count} halaman file 2 disisipkan sebelum ringkasan halaman {i + 1}")
             if i not in used_main and not (bill_start is not None and bill_end is not None and bill_start <= i <= bill_end):
                 ordered.append(record)
 
@@ -430,7 +482,9 @@ def process_patient(patient_dir: Path) -> PatientReport:
                                   or max(support_positions) >= billing_position):
             report.error("Dokumen penunjang PDF berawalan 4 tidak berada sebelum billing")
         elif support_page_keys:
-            report.ok("Semua halaman PDF berawalan 4 berada sebelum billing")
+            report.ok(f"{len(support_page_keys)} halaman PDF berawalan 4 disisipkan sebelum billing")
+            logging.info("Patient %s inserted %d support pages before billing page %s",
+                         patient_dir.name, len(support_page_keys), (bill_start or 0) + 1)
         if report.errors:
             logging.error("Patient %s not published because validation failed: %s", patient_dir.name, "; ".join(report.errors))
             return report
@@ -500,15 +554,27 @@ def patient_folders() -> list[Path]:
 
 
 def main() -> int:
-    folders = patient_folders()
-    print(f"Total folder pasien: {len(folders)}")
-    print(f"Daftar folder: {[folder.name for folder in folders]}")
-    failures = 0
-    for folder in folders:
-        report = process_patient(folder)
-        report.print()
-        failures += bool(report.errors)
-    return 1 if failures else 0
+    started_at = time.perf_counter()
+    try:
+        logging.basicConfig(
+            filename=LOG_PATH, level=logging.INFO,
+            format="%(asctime)s %(levelname)s %(message)s", encoding="utf-8",
+        )
+        logging.info("SIMPEL MERGER started")
+        folders = patient_folders()
+        logging.info("Patient folders discovered: %d", len(folders))
+        print(f"Total folder pasien: {len(folders)}")
+        print(f"Daftar folder: {[folder.name for folder in folders]}")
+        failures = 0
+        for folder in folders:
+            report = process_patient(folder)
+            report.print()
+            failures += bool(report.errors)
+        return 1 if failures else 0
+    finally:
+        elapsed = time.perf_counter() - started_at
+        logging.info("SIMPEL MERGER finished | Total execution time: %.2f seconds", elapsed)
+        print(f"Total execution time: {elapsed:.2f} seconds")
 
 
 if __name__ == "__main__":

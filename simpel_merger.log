@@ -2747,3 +2747,2238 @@ pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it
 2026-12-10 15:25:52,346 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
 2026-12-10 15:25:52,375 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
 2026-12-10 15:25:52,402 INFO Patient 0174R0141226V000354 rizki dwi ardi completed successfully
+2026-12-10 16:13:51,405 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-10 16:13:51,405 INFO Skipped root folder venv: excluded application/system directory
+2026-12-10 16:13:51,405 INFO Skipped root folder .git: excluded application/system directory
+2026-12-10 16:13:51,405 INFO Skipped root folder docs: excluded application/system directory
+2026-12-10 16:13:51,406 INFO Patient folders discovered: ['0174R0141126V004030 felicia arzetti', '0174R0141126V004184 hasyim', '0174R0141226V000022 mona alatas', '0174R0141226V000047 supartinah', '0174R0141226V000050 kartimah', '0174R0141226V000149 warnoto', '0174R0141226V000214 bagus wijayanto', '0174R0141226V000222 najla ainun', '0174R0141226V000255 anindya ratifa', '0174R0141226V000354 rizki dwi ardi']
+2026-12-10 16:13:51,406 INFO Processing patient folder 0174R0141126V004030 felicia arzetti
+2026-12-10 16:13:51,406 INFO Patient 0174R0141126V004030 felicia arzetti found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:51,465 INFO Patient 0174R0141126V004030 felicia arzetti PDF 2.pdf contains 3 pages
+2026-12-10 16:13:51,466 INFO Patient 0174R0141126V004030 felicia arzetti 4-prefixed support PDFs: []
+2026-12-10 16:13:51,469 INFO Patient 0174R0141126V004030 felicia arzetti inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:51,496 INFO Processing patient folder 0174R0141126V004184 hasyim
+2026-12-10 16:13:51,496 WARNING Patient 0174R0141126V004184 hasyim has no PDF with base name 2; continuing without it
+2026-12-10 16:13:51,647 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141126V004184 hasyim/345.pdf page 7
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 103, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:13:51,686 INFO Patient 0174R0141126V004184 hasyim 4-prefixed support PDFs: []
+2026-12-10 16:13:51,734 INFO Processing patient folder 0174R0141226V000022 mona alatas
+2026-12-10 16:13:51,735 INFO Patient 0174R0141226V000022 mona alatas found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:51,885 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000022 mona alatas/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 103, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:13:51,886 INFO Patient 0174R0141226V000022 mona alatas PDF 2.pdf contains 3 pages
+2026-12-10 16:13:51,886 INFO Patient 0174R0141226V000022 mona alatas 4-prefixed support PDFs: []
+2026-12-10 16:13:51,890 INFO Patient 0174R0141226V000022 mona alatas inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:51,916 INFO Processing patient folder 0174R0141226V000047 supartinah
+2026-12-10 16:13:51,916 INFO Patient 0174R0141226V000047 supartinah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:52,052 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000047 supartinah/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 103, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:13:52,053 INFO Patient 0174R0141226V000047 supartinah PDF 2.pdf contains 3 pages
+2026-12-10 16:13:52,053 INFO Patient 0174R0141226V000047 supartinah 4-prefixed support PDFs: []
+2026-12-10 16:13:52,056 INFO Patient 0174R0141226V000047 supartinah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:52,078 INFO Processing patient folder 0174R0141226V000050 kartimah
+2026-12-10 16:13:52,078 INFO Patient 0174R0141226V000050 kartimah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:52,138 INFO Patient 0174R0141226V000050 kartimah PDF 2.pdf contains 3 pages
+2026-12-10 16:13:52,138 INFO Patient 0174R0141226V000050 kartimah 4-prefixed support PDFs: []
+2026-12-10 16:13:52,143 INFO Patient 0174R0141226V000050 kartimah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:52,182 INFO Processing patient folder 0174R0141226V000149 warnoto
+2026-12-10 16:13:52,182 INFO Patient 0174R0141226V000149 warnoto found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:52,334 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000149 warnoto/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 103, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:13:52,335 INFO Patient 0174R0141226V000149 warnoto PDF 2.pdf contains 3 pages
+2026-12-10 16:13:52,335 INFO Patient 0174R0141226V000149 warnoto 4-prefixed support PDFs: ['4 echo.pdf']
+2026-12-10 16:13:52,341 INFO Patient 0174R0141226V000149 warnoto inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:52,377 INFO Processing patient folder 0174R0141226V000214 bagus wijayanto
+2026-12-10 16:13:52,378 WARNING Patient 0174R0141226V000214 bagus wijayanto has no PDF with base name 2; continuing without it
+2026-12-10 16:13:52,412 INFO Patient 0174R0141226V000214 bagus wijayanto 4-prefixed support PDFs: []
+2026-12-10 16:13:52,437 INFO Processing patient folder 0174R0141226V000222 najla ainun
+2026-12-10 16:13:52,437 INFO Patient 0174R0141226V000222 najla ainun found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:52,583 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000222 najla ainun/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 103, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:13:52,584 INFO Patient 0174R0141226V000222 najla ainun PDF 2.pdf contains 3 pages
+2026-12-10 16:13:52,584 INFO Patient 0174R0141226V000222 najla ainun 4-prefixed support PDFs: ['4. ctg.pdf', '4. partograf.pdf']
+2026-12-10 16:13:52,593 INFO Patient 0174R0141226V000222 najla ainun inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:52,624 INFO Processing patient folder 0174R0141226V000255 anindya ratifa
+2026-12-10 16:13:52,624 INFO Patient 0174R0141226V000255 anindya ratifa found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:13:52,667 INFO Patient 0174R0141226V000255 anindya ratifa PDF 2.pdf contains 3 pages
+2026-12-10 16:13:52,667 INFO Patient 0174R0141226V000255 anindya ratifa 4-prefixed support PDFs: []
+2026-12-10 16:13:52,670 INFO Patient 0174R0141226V000255 anindya ratifa inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:13:52,695 INFO Processing patient folder 0174R0141226V000354 rizki dwi ardi
+2026-12-10 16:13:52,695 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
+2026-12-10 16:13:52,726 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
+2026-12-10 16:19:27,885 INFO SIMPEL MERGER started
+2026-12-10 16:19:27,885 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Skipped root folder .aws: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Skipped root folder venv: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Skipped root folder .git: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Skipped root folder .codex: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Skipped root folder docs: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Skipped root folder .agents: excluded application/system directory
+2026-12-10 16:19:27,885 INFO Patient folders discovered: ['0174R0141126V004030 felicia arzetti', '0174R0141126V004184 hasyim', '0174R0141226V000022 mona alatas', '0174R0141226V000047 supartinah', '0174R0141226V000050 kartimah', '0174R0141226V000149 warnoto', '0174R0141226V000214 bagus wijayanto', '0174R0141226V000222 najla ainun', '0174R0141226V000255 anindya ratifa', '0174R0141226V000354 rizki dwi ardi']
+2026-12-10 16:19:27,886 INFO Patient folders discovered: 10
+2026-12-10 16:19:27,886 INFO Processing patient folder 0174R0141126V004030 felicia arzetti
+2026-12-10 16:19:27,886 INFO Patient 0174R0141126V004030 felicia arzetti found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:27,895 INFO Patient 0174R0141126V004030 felicia arzetti copied 345.pdf to working PDF 0174R0141126V004030.pdf
+2026-12-10 16:19:27,950 INFO Patient 0174R0141126V004030 felicia arzetti PDF 2.pdf contains 3 pages
+2026-12-10 16:19:27,950 INFO Patient 0174R0141126V004030 felicia arzetti 4-prefixed support PDFs: []
+2026-12-10 16:19:27,953 INFO Patient 0174R0141126V004030 felicia arzetti summary page found at 3
+2026-12-10 16:19:27,954 INFO Patient 0174R0141126V004030 felicia arzetti inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:27,990 INFO Patient 0174R0141126V004030 felicia arzetti completed successfully
+2026-12-10 16:19:27,991 INFO Processing patient folder 0174R0141126V004184 hasyim
+2026-12-10 16:19:27,991 WARNING Patient 0174R0141126V004184 hasyim has no PDF with base name 2; continuing without it
+2026-12-10 16:19:28,053 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:28,062 INFO Patient 0174R0141126V004184 hasyim copied 345.pdf to working PDF 0174R0141126V004184.pdf
+2026-12-10 16:19:28,210 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141126V004184 hasyim/0174R0141126V004184.pdf page 7
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 107, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:19:28,251 INFO Patient 0174R0141126V004184 hasyim 4-prefixed support PDFs: []
+2026-12-10 16:19:28,257 INFO Patient 0174R0141126V004184 hasyim summary page found at 3
+2026-12-10 16:19:28,364 INFO Patient 0174R0141126V004184 hasyim completed successfully
+2026-12-10 16:19:28,364 INFO Processing patient folder 0174R0141226V000022 mona alatas
+2026-12-10 16:19:28,364 INFO Patient 0174R0141226V000022 mona alatas found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:28,371 INFO Patient 0174R0141226V000022 mona alatas copied 345.pdf to working PDF 0174R0141226V000022.pdf
+2026-12-10 16:19:28,521 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000022 mona alatas/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 107, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:19:28,523 INFO Patient 0174R0141226V000022 mona alatas PDF 2.pdf contains 3 pages
+2026-12-10 16:19:28,523 INFO Patient 0174R0141226V000022 mona alatas 4-prefixed support PDFs: []
+2026-12-10 16:19:28,528 INFO Patient 0174R0141226V000022 mona alatas summary page found at 3
+2026-12-10 16:19:28,528 INFO Patient 0174R0141226V000022 mona alatas inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:28,563 INFO Patient 0174R0141226V000022 mona alatas completed successfully
+2026-12-10 16:19:28,563 INFO Processing patient folder 0174R0141226V000047 supartinah
+2026-12-10 16:19:28,563 INFO Patient 0174R0141226V000047 supartinah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:28,568 INFO Patient 0174R0141226V000047 supartinah copied 345.pdf to working PDF 0174R0141226V000047.pdf
+2026-12-10 16:19:28,698 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000047 supartinah/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 107, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:19:28,700 INFO Patient 0174R0141226V000047 supartinah PDF 2.pdf contains 3 pages
+2026-12-10 16:19:28,700 INFO Patient 0174R0141226V000047 supartinah 4-prefixed support PDFs: []
+2026-12-10 16:19:28,703 INFO Patient 0174R0141226V000047 supartinah summary page found at 3
+2026-12-10 16:19:28,703 INFO Patient 0174R0141226V000047 supartinah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:28,734 INFO Patient 0174R0141226V000047 supartinah completed successfully
+2026-12-10 16:19:28,734 INFO Processing patient folder 0174R0141226V000050 kartimah
+2026-12-10 16:19:28,734 INFO Patient 0174R0141226V000050 kartimah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:28,738 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:28,744 INFO Patient 0174R0141226V000050 kartimah copied 345.pdf to working PDF 0174R0141226V000050.pdf
+2026-12-10 16:19:28,802 INFO Patient 0174R0141226V000050 kartimah PDF 2.pdf contains 3 pages
+2026-12-10 16:19:28,802 INFO Patient 0174R0141226V000050 kartimah 4-prefixed support PDFs: []
+2026-12-10 16:19:28,807 INFO Patient 0174R0141226V000050 kartimah summary page found at 3
+2026-12-10 16:19:28,807 INFO Patient 0174R0141226V000050 kartimah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:28,869 INFO Patient 0174R0141226V000050 kartimah completed successfully
+2026-12-10 16:19:28,869 INFO Processing patient folder 0174R0141226V000149 warnoto
+2026-12-10 16:19:28,869 INFO Patient 0174R0141226V000149 warnoto found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:28,873 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:28,873 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:28,877 INFO Patient 0174R0141226V000149 warnoto copied 345.pdf to working PDF 0174R0141226V000149.pdf
+2026-12-10 16:19:29,042 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000149 warnoto/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 107, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:19:29,044 INFO Patient 0174R0141226V000149 warnoto PDF 2.pdf contains 3 pages
+2026-12-10 16:19:29,044 INFO Patient 0174R0141226V000149 warnoto 4-prefixed support PDFs: ['4 echo.pdf']
+2026-12-10 16:19:29,050 INFO Patient 0174R0141226V000149 warnoto summary page found at 3
+2026-12-10 16:19:29,050 INFO Patient 0174R0141226V000149 warnoto inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:29,050 INFO Patient 0174R0141226V000149 warnoto inserted 3 support pages before billing page 7
+2026-12-10 16:19:29,102 INFO Patient 0174R0141226V000149 warnoto completed successfully
+2026-12-10 16:19:29,102 INFO Processing patient folder 0174R0141226V000214 bagus wijayanto
+2026-12-10 16:19:29,102 WARNING Patient 0174R0141226V000214 bagus wijayanto has no PDF with base name 2; continuing without it
+2026-12-10 16:19:29,104 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:29,104 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:29,107 INFO Patient 0174R0141226V000214 bagus wijayanto copied 345.pdf to working PDF 0174R0141226V000214.pdf
+2026-12-10 16:19:29,136 INFO Patient 0174R0141226V000214 bagus wijayanto 4-prefixed support PDFs: []
+2026-12-10 16:19:29,138 INFO Patient 0174R0141226V000214 bagus wijayanto summary page found at 3
+2026-12-10 16:19:29,163 INFO Patient 0174R0141226V000214 bagus wijayanto completed successfully
+2026-12-10 16:19:29,163 INFO Processing patient folder 0174R0141226V000222 najla ainun
+2026-12-10 16:19:29,163 INFO Patient 0174R0141226V000222 najla ainun found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:29,197 INFO Patient 0174R0141226V000222 najla ainun copied 345.pdf to working PDF 0174R0141226V000222.pdf
+2026-12-10 16:19:29,338 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000222 najla ainun/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 105, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 107, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:19:29,339 INFO Patient 0174R0141226V000222 najla ainun PDF 2.pdf contains 3 pages
+2026-12-10 16:19:29,339 INFO Patient 0174R0141226V000222 najla ainun 4-prefixed support PDFs: ['4. ctg.pdf', '4. partograf.pdf']
+2026-12-10 16:19:29,350 INFO Patient 0174R0141226V000222 najla ainun summary page found at 3
+2026-12-10 16:19:29,350 INFO Patient 0174R0141226V000222 najla ainun inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:29,350 INFO Patient 0174R0141226V000222 najla ainun inserted 2 support pages before billing page 7
+2026-12-10 16:19:29,391 INFO Patient 0174R0141226V000222 najla ainun completed successfully
+2026-12-10 16:19:29,391 INFO Processing patient folder 0174R0141226V000255 anindya ratifa
+2026-12-10 16:19:29,391 INFO Patient 0174R0141226V000255 anindya ratifa found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:19:29,416 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:29,419 INFO Patient 0174R0141226V000255 anindya ratifa copied 345.pdf to working PDF 0174R0141226V000255.pdf
+2026-12-10 16:19:29,461 INFO Patient 0174R0141226V000255 anindya ratifa PDF 2.pdf contains 3 pages
+2026-12-10 16:19:29,461 INFO Patient 0174R0141226V000255 anindya ratifa 4-prefixed support PDFs: []
+2026-12-10 16:19:29,464 INFO Patient 0174R0141226V000255 anindya ratifa summary page found at 3
+2026-12-10 16:19:29,464 INFO Patient 0174R0141226V000255 anindya ratifa inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:19:29,497 INFO Patient 0174R0141226V000255 anindya ratifa completed successfully
+2026-12-10 16:19:29,497 INFO Processing patient folder 0174R0141226V000354 rizki dwi ardi
+2026-12-10 16:19:29,497 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
+2026-12-10 16:19:29,499 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:19:29,501 INFO Patient 0174R0141226V000354 rizki dwi ardi copied 345.pdf to working PDF 0174R0141226V000354.pdf
+2026-12-10 16:19:29,528 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
+2026-12-10 16:19:29,531 INFO Patient 0174R0141226V000354 rizki dwi ardi summary page found at 3
+2026-12-10 16:19:29,555 INFO Patient 0174R0141226V000354 rizki dwi ardi completed successfully
+2026-12-10 16:19:29,555 INFO SIMPEL MERGER finished | Total execution time: 1.67 seconds
+2026-12-10 16:20:23,383 INFO SIMPEL MERGER started
+2026-12-10 16:20:23,384 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-10 16:20:23,384 INFO Skipped root folder .aws: excluded application/system directory
+2026-12-10 16:20:23,384 INFO Skipped root folder venv: excluded application/system directory
+2026-12-10 16:20:23,384 INFO Skipped root folder .git: excluded application/system directory
+2026-12-10 16:20:23,384 INFO Skipped root folder .codex: excluded application/system directory
+2026-12-10 16:20:23,385 INFO Skipped root folder docs: excluded application/system directory
+2026-12-10 16:20:23,386 INFO Skipped root folder .agents: excluded application/system directory
+2026-12-10 16:20:23,391 INFO Patient folders discovered: ['0174R0141126V004030 felicia arzetti', '0174R0141126V004184 hasyim', '0174R0141226V000022 mona alatas', '0174R0141226V000047 supartinah', '0174R0141226V000050 kartimah', '0174R0141226V000149 warnoto', '0174R0141226V000214 bagus wijayanto', '0174R0141226V000222 najla ainun', '0174R0141226V000255 anindya ratifa', '0174R0141226V000354 rizki dwi ardi']
+2026-12-10 16:20:23,391 INFO Patient folders discovered: 10
+2026-12-10 16:20:23,391 INFO Processing patient folder 0174R0141126V004030 felicia arzetti
+2026-12-10 16:20:23,391 INFO Patient 0174R0141126V004030 felicia arzetti found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:23,406 INFO Patient 0174R0141126V004030 felicia arzetti reusing byte-identical working copy 0174R0141126V004030.pdf
+2026-12-10 16:20:23,479 INFO Patient 0174R0141126V004030 felicia arzetti PDF 2.pdf contains 3 pages
+2026-12-10 16:20:23,479 INFO Patient 0174R0141126V004030 felicia arzetti 4-prefixed support PDFs: []
+2026-12-10 16:20:23,483 INFO Patient 0174R0141126V004030 felicia arzetti summary page found at 3
+2026-12-10 16:20:23,483 INFO Patient 0174R0141126V004030 felicia arzetti inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:23,539 INFO Processing patient folder 0174R0141126V004184 hasyim
+2026-12-10 16:20:23,540 WARNING Patient 0174R0141126V004184 hasyim has no PDF with base name 2; continuing without it
+2026-12-10 16:20:23,547 INFO Patient 0174R0141126V004184 hasyim reusing byte-identical working copy 0174R0141126V004184.pdf
+2026-12-10 16:20:23,756 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141126V004184 hasyim/0174R0141126V004184.pdf page 7
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:20:23,804 INFO Patient 0174R0141126V004184 hasyim 4-prefixed support PDFs: []
+2026-12-10 16:20:23,810 INFO Patient 0174R0141126V004184 hasyim summary page found at 3
+2026-12-10 16:20:23,901 INFO Processing patient folder 0174R0141226V000022 mona alatas
+2026-12-10 16:20:23,901 INFO Patient 0174R0141226V000022 mona alatas found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:23,902 INFO Patient 0174R0141226V000022 mona alatas reusing byte-identical working copy 0174R0141226V000022.pdf
+2026-12-10 16:20:24,059 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000022 mona alatas/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:20:24,061 INFO Patient 0174R0141226V000022 mona alatas PDF 2.pdf contains 3 pages
+2026-12-10 16:20:24,061 INFO Patient 0174R0141226V000022 mona alatas 4-prefixed support PDFs: []
+2026-12-10 16:20:24,066 INFO Patient 0174R0141226V000022 mona alatas summary page found at 3
+2026-12-10 16:20:24,066 INFO Patient 0174R0141226V000022 mona alatas inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:24,128 INFO Processing patient folder 0174R0141226V000047 supartinah
+2026-12-10 16:20:24,129 INFO Patient 0174R0141226V000047 supartinah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:24,129 INFO Patient 0174R0141226V000047 supartinah reusing byte-identical working copy 0174R0141226V000047.pdf
+2026-12-10 16:20:24,285 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000047 supartinah/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:20:24,288 INFO Patient 0174R0141226V000047 supartinah PDF 2.pdf contains 3 pages
+2026-12-10 16:20:24,288 INFO Patient 0174R0141226V000047 supartinah 4-prefixed support PDFs: []
+2026-12-10 16:20:24,294 INFO Patient 0174R0141226V000047 supartinah summary page found at 3
+2026-12-10 16:20:24,294 INFO Patient 0174R0141226V000047 supartinah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:24,342 INFO Processing patient folder 0174R0141226V000050 kartimah
+2026-12-10 16:20:24,343 INFO Patient 0174R0141226V000050 kartimah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:24,344 INFO Patient 0174R0141226V000050 kartimah reusing byte-identical working copy 0174R0141226V000050.pdf
+2026-12-10 16:20:24,402 INFO Patient 0174R0141226V000050 kartimah PDF 2.pdf contains 3 pages
+2026-12-10 16:20:24,402 INFO Patient 0174R0141226V000050 kartimah 4-prefixed support PDFs: []
+2026-12-10 16:20:24,408 INFO Patient 0174R0141226V000050 kartimah summary page found at 3
+2026-12-10 16:20:24,408 INFO Patient 0174R0141226V000050 kartimah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:24,509 INFO Processing patient folder 0174R0141226V000149 warnoto
+2026-12-10 16:20:24,509 INFO Patient 0174R0141226V000149 warnoto found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:24,510 INFO Patient 0174R0141226V000149 warnoto reusing byte-identical working copy 0174R0141226V000149.pdf
+2026-12-10 16:20:24,659 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000149 warnoto/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:20:24,660 INFO Patient 0174R0141226V000149 warnoto PDF 2.pdf contains 3 pages
+2026-12-10 16:20:24,661 INFO Patient 0174R0141226V000149 warnoto 4-prefixed support PDFs: ['4 echo.pdf']
+2026-12-10 16:20:24,667 INFO Patient 0174R0141226V000149 warnoto summary page found at 3
+2026-12-10 16:20:24,667 INFO Patient 0174R0141226V000149 warnoto inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:24,667 INFO Patient 0174R0141226V000149 warnoto inserted 3 support pages before billing page 7
+2026-12-10 16:20:24,739 INFO Processing patient folder 0174R0141226V000214 bagus wijayanto
+2026-12-10 16:20:24,740 WARNING Patient 0174R0141226V000214 bagus wijayanto has no PDF with base name 2; continuing without it
+2026-12-10 16:20:24,740 INFO Patient 0174R0141226V000214 bagus wijayanto reusing byte-identical working copy 0174R0141226V000214.pdf
+2026-12-10 16:20:24,768 INFO Patient 0174R0141226V000214 bagus wijayanto 4-prefixed support PDFs: []
+2026-12-10 16:20:24,770 INFO Patient 0174R0141226V000214 bagus wijayanto summary page found at 3
+2026-12-10 16:20:24,807 INFO Processing patient folder 0174R0141226V000222 najla ainun
+2026-12-10 16:20:24,807 INFO Patient 0174R0141226V000222 najla ainun found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:24,808 INFO Patient 0174R0141226V000222 najla ainun reusing byte-identical working copy 0174R0141226V000222.pdf
+2026-12-10 16:20:24,962 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000222 najla ainun/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:20:24,964 INFO Patient 0174R0141226V000222 najla ainun PDF 2.pdf contains 3 pages
+2026-12-10 16:20:24,964 INFO Patient 0174R0141226V000222 najla ainun 4-prefixed support PDFs: ['4. ctg.pdf', '4. partograf.pdf']
+2026-12-10 16:20:24,975 INFO Patient 0174R0141226V000222 najla ainun summary page found at 3
+2026-12-10 16:20:24,976 INFO Patient 0174R0141226V000222 najla ainun inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:24,976 INFO Patient 0174R0141226V000222 najla ainun inserted 2 support pages before billing page 7
+2026-12-10 16:20:25,040 INFO Processing patient folder 0174R0141226V000255 anindya ratifa
+2026-12-10 16:20:25,040 INFO Patient 0174R0141226V000255 anindya ratifa found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:20:25,041 INFO Patient 0174R0141226V000255 anindya ratifa reusing byte-identical working copy 0174R0141226V000255.pdf
+2026-12-10 16:20:25,084 INFO Patient 0174R0141226V000255 anindya ratifa PDF 2.pdf contains 3 pages
+2026-12-10 16:20:25,084 INFO Patient 0174R0141226V000255 anindya ratifa 4-prefixed support PDFs: []
+2026-12-10 16:20:25,087 INFO Patient 0174R0141226V000255 anindya ratifa summary page found at 3
+2026-12-10 16:20:25,087 INFO Patient 0174R0141226V000255 anindya ratifa inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:20:25,140 INFO Processing patient folder 0174R0141226V000354 rizki dwi ardi
+2026-12-10 16:20:25,140 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
+2026-12-10 16:20:25,140 INFO Patient 0174R0141226V000354 rizki dwi ardi reusing byte-identical working copy 0174R0141226V000354.pdf
+2026-12-10 16:20:25,167 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
+2026-12-10 16:20:25,170 INFO Patient 0174R0141226V000354 rizki dwi ardi summary page found at 3
+2026-12-10 16:20:25,267 INFO SIMPEL MERGER finished | Total execution time: 1.88 seconds
+2026-12-10 16:25:57,135 INFO SIMPEL MERGER started
+2026-12-10 16:25:57,136 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Skipped root folder .aws: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Skipped root folder venv: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Skipped root folder .git: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Skipped root folder .codex: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Skipped root folder docs: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Skipped root folder .agents: excluded application/system directory
+2026-12-10 16:25:57,136 INFO Patient folders discovered: ['0174R0141126V004030 felicia arzetti', '0174R0141126V004184 hasyim', '0174R0141226V000022 mona alatas', '0174R0141226V000047 supartinah', '0174R0141226V000050 kartimah', '0174R0141226V000149 warnoto', '0174R0141226V000214 bagus wijayanto', '0174R0141226V000222 najla ainun', '0174R0141226V000255 anindya ratifa', '0174R0141226V000354 rizki dwi ardi']
+2026-12-10 16:25:57,136 INFO Patient folders discovered: 10
+2026-12-10 16:25:57,136 INFO Processing patient folder 0174R0141126V004030 felicia arzetti
+2026-12-10 16:25:57,136 INFO Patient 0174R0141126V004030 felicia arzetti found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:57,137 INFO Patient 0174R0141126V004030 felicia arzetti reusing byte-identical working copy 0174R0141126V004030.pdf
+2026-12-10 16:25:57,196 INFO Patient 0174R0141126V004030 felicia arzetti PDF 2.pdf contains 3 pages
+2026-12-10 16:25:57,196 INFO Patient 0174R0141126V004030 felicia arzetti 4-prefixed support PDFs: []
+2026-12-10 16:25:57,200 INFO Patient 0174R0141126V004030 felicia arzetti summary page found at 3
+2026-12-10 16:25:57,200 INFO Patient 0174R0141126V004030 felicia arzetti inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:57,237 INFO Patient 0174R0141126V004030 felicia arzetti completed successfully
+2026-12-10 16:25:57,237 INFO Processing patient folder 0174R0141126V004184 hasyim
+2026-12-10 16:25:57,237 WARNING Patient 0174R0141126V004184 hasyim has no PDF with base name 2; continuing without it
+2026-12-10 16:25:57,241 INFO Patient 0174R0141126V004184 hasyim reusing byte-identical working copy 0174R0141126V004184.pdf
+2026-12-10 16:25:57,411 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141126V004184 hasyim/0174R0141126V004184.pdf page 7
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:25:57,459 INFO Patient 0174R0141126V004184 hasyim 4-prefixed support PDFs: []
+2026-12-10 16:25:57,466 INFO Patient 0174R0141126V004184 hasyim summary page found at 3
+2026-12-10 16:25:57,616 INFO Patient 0174R0141126V004184 hasyim completed successfully
+2026-12-10 16:25:57,616 INFO Processing patient folder 0174R0141226V000022 mona alatas
+2026-12-10 16:25:57,616 INFO Patient 0174R0141226V000022 mona alatas found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:57,616 INFO Patient 0174R0141226V000022 mona alatas reusing byte-identical working copy 0174R0141226V000022.pdf
+2026-12-10 16:25:57,763 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000022 mona alatas/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:25:57,765 INFO Patient 0174R0141226V000022 mona alatas PDF 2.pdf contains 3 pages
+2026-12-10 16:25:57,765 INFO Patient 0174R0141226V000022 mona alatas 4-prefixed support PDFs: []
+2026-12-10 16:25:57,770 INFO Patient 0174R0141226V000022 mona alatas summary page found at 3
+2026-12-10 16:25:57,770 INFO Patient 0174R0141226V000022 mona alatas inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:57,807 INFO Patient 0174R0141226V000022 mona alatas completed successfully
+2026-12-10 16:25:57,807 INFO Processing patient folder 0174R0141226V000047 supartinah
+2026-12-10 16:25:57,807 INFO Patient 0174R0141226V000047 supartinah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:57,807 INFO Patient 0174R0141226V000047 supartinah reusing byte-identical working copy 0174R0141226V000047.pdf
+2026-12-10 16:25:57,941 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000047 supartinah/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:25:57,942 INFO Patient 0174R0141226V000047 supartinah PDF 2.pdf contains 3 pages
+2026-12-10 16:25:57,942 INFO Patient 0174R0141226V000047 supartinah 4-prefixed support PDFs: []
+2026-12-10 16:25:57,945 INFO Patient 0174R0141226V000047 supartinah summary page found at 3
+2026-12-10 16:25:57,945 INFO Patient 0174R0141226V000047 supartinah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:57,977 INFO Patient 0174R0141226V000047 supartinah completed successfully
+2026-12-10 16:25:57,977 INFO Processing patient folder 0174R0141226V000050 kartimah
+2026-12-10 16:25:57,977 INFO Patient 0174R0141226V000050 kartimah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:57,978 INFO Patient 0174R0141226V000050 kartimah reusing byte-identical working copy 0174R0141226V000050.pdf
+2026-12-10 16:25:58,037 INFO Patient 0174R0141226V000050 kartimah PDF 2.pdf contains 3 pages
+2026-12-10 16:25:58,038 INFO Patient 0174R0141226V000050 kartimah 4-prefixed support PDFs: []
+2026-12-10 16:25:58,043 INFO Patient 0174R0141226V000050 kartimah summary page found at 3
+2026-12-10 16:25:58,043 INFO Patient 0174R0141226V000050 kartimah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:58,105 INFO Patient 0174R0141226V000050 kartimah completed successfully
+2026-12-10 16:25:58,106 INFO Processing patient folder 0174R0141226V000149 warnoto
+2026-12-10 16:25:58,106 INFO Patient 0174R0141226V000149 warnoto found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:58,106 INFO Patient 0174R0141226V000149 warnoto reusing byte-identical working copy 0174R0141226V000149.pdf
+2026-12-10 16:25:58,265 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000149 warnoto/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:25:58,267 INFO Patient 0174R0141226V000149 warnoto PDF 2.pdf contains 3 pages
+2026-12-10 16:25:58,267 INFO Patient 0174R0141226V000149 warnoto 4-prefixed support PDFs: ['4 echo.pdf']
+2026-12-10 16:25:58,273 INFO Patient 0174R0141226V000149 warnoto summary page found at 3
+2026-12-10 16:25:58,273 INFO Patient 0174R0141226V000149 warnoto inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:58,273 INFO Patient 0174R0141226V000149 warnoto inserted 3 support pages before billing page 7
+2026-12-10 16:25:58,328 INFO Patient 0174R0141226V000149 warnoto completed successfully
+2026-12-10 16:25:58,328 INFO Processing patient folder 0174R0141226V000214 bagus wijayanto
+2026-12-10 16:25:58,328 WARNING Patient 0174R0141226V000214 bagus wijayanto has no PDF with base name 2; continuing without it
+2026-12-10 16:25:58,329 INFO Patient 0174R0141226V000214 bagus wijayanto reusing byte-identical working copy 0174R0141226V000214.pdf
+2026-12-10 16:25:58,357 INFO Patient 0174R0141226V000214 bagus wijayanto 4-prefixed support PDFs: []
+2026-12-10 16:25:58,360 INFO Patient 0174R0141226V000214 bagus wijayanto summary page found at 3
+2026-12-10 16:25:58,401 INFO Patient 0174R0141226V000214 bagus wijayanto completed successfully
+2026-12-10 16:25:58,401 INFO Processing patient folder 0174R0141226V000222 najla ainun
+2026-12-10 16:25:58,401 INFO Patient 0174R0141226V000222 najla ainun found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:58,402 INFO Patient 0174R0141226V000222 najla ainun reusing byte-identical working copy 0174R0141226V000222.pdf
+2026-12-10 16:25:58,541 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000222 najla ainun/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:25:58,542 INFO Patient 0174R0141226V000222 najla ainun PDF 2.pdf contains 3 pages
+2026-12-10 16:25:58,542 INFO Patient 0174R0141226V000222 najla ainun 4-prefixed support PDFs: ['4. ctg.pdf', '4. partograf.pdf']
+2026-12-10 16:25:58,552 INFO Patient 0174R0141226V000222 najla ainun summary page found at 3
+2026-12-10 16:25:58,552 INFO Patient 0174R0141226V000222 najla ainun inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:58,552 INFO Patient 0174R0141226V000222 najla ainun inserted 2 support pages before billing page 7
+2026-12-10 16:25:58,629 INFO Patient 0174R0141226V000222 najla ainun completed successfully
+2026-12-10 16:25:58,629 INFO Processing patient folder 0174R0141226V000255 anindya ratifa
+2026-12-10 16:25:58,629 INFO Patient 0174R0141226V000255 anindya ratifa found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:25:58,630 INFO Patient 0174R0141226V000255 anindya ratifa reusing byte-identical working copy 0174R0141226V000255.pdf
+2026-12-10 16:25:58,671 INFO Patient 0174R0141226V000255 anindya ratifa PDF 2.pdf contains 3 pages
+2026-12-10 16:25:58,671 INFO Patient 0174R0141226V000255 anindya ratifa 4-prefixed support PDFs: []
+2026-12-10 16:25:58,674 INFO Patient 0174R0141226V000255 anindya ratifa summary page found at 3
+2026-12-10 16:25:58,674 INFO Patient 0174R0141226V000255 anindya ratifa inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:25:58,710 INFO Patient 0174R0141226V000255 anindya ratifa completed successfully
+2026-12-10 16:25:58,710 INFO Processing patient folder 0174R0141226V000354 rizki dwi ardi
+2026-12-10 16:25:58,710 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
+2026-12-10 16:25:58,711 INFO Patient 0174R0141226V000354 rizki dwi ardi reusing byte-identical working copy 0174R0141226V000354.pdf
+2026-12-10 16:25:58,740 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
+2026-12-10 16:25:58,743 INFO Patient 0174R0141226V000354 rizki dwi ardi summary page found at 3
+2026-12-10 16:25:58,789 INFO Patient 0174R0141226V000354 rizki dwi ardi completed successfully
+2026-12-10 16:25:58,789 INFO SIMPEL MERGER finished | Total execution time: 1.65 seconds
+2026-12-10 16:28:34,110 INFO SIMPEL MERGER started
+2026-12-10 16:28:34,110 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-10 16:28:34,110 INFO Skipped root folder .aws: excluded application/system directory
+2026-12-10 16:28:34,110 INFO Skipped root folder venv: excluded application/system directory
+2026-12-10 16:28:34,110 INFO Skipped root folder .git: excluded application/system directory
+2026-12-10 16:28:34,110 INFO Skipped root folder .codex: excluded application/system directory
+2026-12-10 16:28:34,111 INFO Skipped root folder docs: excluded application/system directory
+2026-12-10 16:28:34,111 INFO Skipped root folder .agents: excluded application/system directory
+2026-12-10 16:28:34,111 INFO Patient folders discovered: ['0174R0141126V004030 felicia arzetti', '0174R0141126V004184 hasyim', '0174R0141226V000022 mona alatas', '0174R0141226V000047 supartinah', '0174R0141226V000050 kartimah', '0174R0141226V000149 warnoto', '0174R0141226V000214 bagus wijayanto', '0174R0141226V000222 najla ainun', '0174R0141226V000255 anindya ratifa', '0174R0141226V000354 rizki dwi ardi']
+2026-12-10 16:28:34,111 INFO Patient folders discovered: 10
+2026-12-10 16:28:34,111 INFO Processing patient folder 0174R0141126V004030 felicia arzetti
+2026-12-10 16:28:34,111 INFO Patient 0174R0141126V004030 felicia arzetti found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:34,121 INFO Patient 0174R0141126V004030 felicia arzetti copied 345.pdf to working PDF 0174R0141126V004030.pdf
+2026-12-10 16:28:34,176 INFO Patient 0174R0141126V004030 felicia arzetti PDF 2.pdf contains 3 pages
+2026-12-10 16:28:34,176 INFO Patient 0174R0141126V004030 felicia arzetti 4-prefixed support PDFs: []
+2026-12-10 16:28:34,179 INFO Patient 0174R0141126V004030 felicia arzetti summary page found at 3
+2026-12-10 16:28:34,179 INFO Patient 0174R0141126V004030 felicia arzetti inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:34,216 INFO Patient 0174R0141126V004030 felicia arzetti completed successfully
+2026-12-10 16:28:34,216 INFO Processing patient folder 0174R0141126V004184 hasyim
+2026-12-10 16:28:34,216 WARNING Patient 0174R0141126V004184 hasyim has no PDF with base name 2; continuing without it
+2026-12-10 16:28:34,232 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:34,241 INFO Patient 0174R0141126V004184 hasyim copied 345.pdf to working PDF 0174R0141126V004184.pdf
+2026-12-10 16:28:34,400 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141126V004184 hasyim/0174R0141126V004184.pdf page 7
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:28:34,442 INFO Patient 0174R0141126V004184 hasyim 4-prefixed support PDFs: []
+2026-12-10 16:28:34,450 INFO Patient 0174R0141126V004184 hasyim summary page found at 3
+2026-12-10 16:28:34,572 INFO Patient 0174R0141126V004184 hasyim completed successfully
+2026-12-10 16:28:34,572 INFO Processing patient folder 0174R0141226V000022 mona alatas
+2026-12-10 16:28:34,572 INFO Patient 0174R0141226V000022 mona alatas found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:34,576 INFO Patient 0174R0141226V000022 mona alatas copied 345.pdf to working PDF 0174R0141226V000022.pdf
+2026-12-10 16:28:34,723 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000022 mona alatas/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:28:34,724 INFO Patient 0174R0141226V000022 mona alatas PDF 2.pdf contains 3 pages
+2026-12-10 16:28:34,724 INFO Patient 0174R0141226V000022 mona alatas 4-prefixed support PDFs: []
+2026-12-10 16:28:34,729 INFO Patient 0174R0141226V000022 mona alatas summary page found at 3
+2026-12-10 16:28:34,729 INFO Patient 0174R0141226V000022 mona alatas inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:34,765 INFO Patient 0174R0141226V000022 mona alatas completed successfully
+2026-12-10 16:28:34,765 INFO Processing patient folder 0174R0141226V000047 supartinah
+2026-12-10 16:28:34,765 INFO Patient 0174R0141226V000047 supartinah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:34,768 INFO Patient 0174R0141226V000047 supartinah copied 345.pdf to working PDF 0174R0141226V000047.pdf
+2026-12-10 16:28:34,899 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000047 supartinah/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:28:34,901 INFO Patient 0174R0141226V000047 supartinah PDF 2.pdf contains 3 pages
+2026-12-10 16:28:34,901 INFO Patient 0174R0141226V000047 supartinah 4-prefixed support PDFs: []
+2026-12-10 16:28:34,904 INFO Patient 0174R0141226V000047 supartinah summary page found at 3
+2026-12-10 16:28:34,904 INFO Patient 0174R0141226V000047 supartinah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:34,940 INFO Patient 0174R0141226V000047 supartinah completed successfully
+2026-12-10 16:28:34,940 INFO Processing patient folder 0174R0141226V000050 kartimah
+2026-12-10 16:28:34,940 INFO Patient 0174R0141226V000050 kartimah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:34,946 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:34,951 INFO Patient 0174R0141226V000050 kartimah copied 345.pdf to working PDF 0174R0141226V000050.pdf
+2026-12-10 16:28:35,011 INFO Patient 0174R0141226V000050 kartimah PDF 2.pdf contains 3 pages
+2026-12-10 16:28:35,011 INFO Patient 0174R0141226V000050 kartimah 4-prefixed support PDFs: []
+2026-12-10 16:28:35,017 INFO Patient 0174R0141226V000050 kartimah summary page found at 3
+2026-12-10 16:28:35,017 INFO Patient 0174R0141226V000050 kartimah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:35,079 INFO Patient 0174R0141226V000050 kartimah completed successfully
+2026-12-10 16:28:35,079 INFO Processing patient folder 0174R0141226V000149 warnoto
+2026-12-10 16:28:35,079 INFO Patient 0174R0141226V000149 warnoto found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:35,084 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:35,084 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:35,089 INFO Patient 0174R0141226V000149 warnoto copied 345.pdf to working PDF 0174R0141226V000149.pdf
+2026-12-10 16:28:35,281 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000149 warnoto/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:28:35,282 INFO Patient 0174R0141226V000149 warnoto PDF 2.pdf contains 3 pages
+2026-12-10 16:28:35,282 INFO Patient 0174R0141226V000149 warnoto 4-prefixed support PDFs: ['4 echo.pdf']
+2026-12-10 16:28:35,289 INFO Patient 0174R0141226V000149 warnoto summary page found at 3
+2026-12-10 16:28:35,289 INFO Patient 0174R0141226V000149 warnoto inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:35,289 INFO Patient 0174R0141226V000149 warnoto inserted 3 support pages before billing page 7
+2026-12-10 16:28:35,341 INFO Patient 0174R0141226V000149 warnoto completed successfully
+2026-12-10 16:28:35,341 INFO Processing patient folder 0174R0141226V000214 bagus wijayanto
+2026-12-10 16:28:35,341 WARNING Patient 0174R0141226V000214 bagus wijayanto has no PDF with base name 2; continuing without it
+2026-12-10 16:28:35,344 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:35,344 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:35,348 INFO Patient 0174R0141226V000214 bagus wijayanto copied 345.pdf to working PDF 0174R0141226V000214.pdf
+2026-12-10 16:28:35,376 INFO Patient 0174R0141226V000214 bagus wijayanto 4-prefixed support PDFs: []
+2026-12-10 16:28:35,379 INFO Patient 0174R0141226V000214 bagus wijayanto summary page found at 3
+2026-12-10 16:28:35,422 INFO Patient 0174R0141226V000214 bagus wijayanto completed successfully
+2026-12-10 16:28:35,422 INFO Processing patient folder 0174R0141226V000222 najla ainun
+2026-12-10 16:28:35,422 INFO Patient 0174R0141226V000222 najla ainun found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:35,463 INFO Patient 0174R0141226V000222 najla ainun copied 345.pdf to working PDF 0174R0141226V000222.pdf
+2026-12-10 16:28:35,610 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000222 najla ainun/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:28:35,611 INFO Patient 0174R0141226V000222 najla ainun PDF 2.pdf contains 3 pages
+2026-12-10 16:28:35,611 INFO Patient 0174R0141226V000222 najla ainun 4-prefixed support PDFs: ['4. ctg.pdf', '4. partograf.pdf']
+2026-12-10 16:28:35,620 INFO Patient 0174R0141226V000222 najla ainun summary page found at 3
+2026-12-10 16:28:35,620 INFO Patient 0174R0141226V000222 najla ainun inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:35,620 INFO Patient 0174R0141226V000222 najla ainun inserted 2 support pages before billing page 7
+2026-12-10 16:28:35,662 INFO Patient 0174R0141226V000222 najla ainun completed successfully
+2026-12-10 16:28:35,662 INFO Processing patient folder 0174R0141226V000255 anindya ratifa
+2026-12-10 16:28:35,662 INFO Patient 0174R0141226V000255 anindya ratifa found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:28:35,665 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:35,668 INFO Patient 0174R0141226V000255 anindya ratifa copied 345.pdf to working PDF 0174R0141226V000255.pdf
+2026-12-10 16:28:35,707 INFO Patient 0174R0141226V000255 anindya ratifa PDF 2.pdf contains 3 pages
+2026-12-10 16:28:35,707 INFO Patient 0174R0141226V000255 anindya ratifa 4-prefixed support PDFs: []
+2026-12-10 16:28:35,710 INFO Patient 0174R0141226V000255 anindya ratifa summary page found at 3
+2026-12-10 16:28:35,710 INFO Patient 0174R0141226V000255 anindya ratifa inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:28:35,742 INFO Patient 0174R0141226V000255 anindya ratifa completed successfully
+2026-12-10 16:28:35,742 INFO Processing patient folder 0174R0141226V000354 rizki dwi ardi
+2026-12-10 16:28:35,742 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
+2026-12-10 16:28:35,745 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:28:35,748 INFO Patient 0174R0141226V000354 rizki dwi ardi copied 345.pdf to working PDF 0174R0141226V000354.pdf
+2026-12-10 16:28:35,773 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
+2026-12-10 16:28:35,776 INFO Patient 0174R0141226V000354 rizki dwi ardi summary page found at 3
+2026-12-10 16:28:35,815 INFO Patient 0174R0141226V000354 rizki dwi ardi completed successfully
+2026-12-10 16:28:35,815 INFO SIMPEL MERGER finished | Total execution time: 1.71 seconds
+2026-12-10 16:30:39,918 INFO SIMPEL MERGER started
+2026-12-10 16:30:39,918 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-10 16:30:39,918 INFO Skipped root folder venv: excluded application/system directory
+2026-12-10 16:30:39,918 INFO Skipped root folder .git: excluded application/system directory
+2026-12-10 16:30:39,918 INFO Skipped root folder docs: excluded application/system directory
+2026-12-10 16:30:39,918 INFO Patient folders discovered: ['0174R0141126V004030 felicia arzetti', '0174R0141126V004184 hasyim', '0174R0141226V000022 mona alatas', '0174R0141226V000047 supartinah', '0174R0141226V000050 kartimah', '0174R0141226V000149 warnoto', '0174R0141226V000214 bagus wijayanto', '0174R0141226V000222 najla ainun', '0174R0141226V000255 anindya ratifa', '0174R0141226V000354 rizki dwi ardi']
+2026-12-10 16:30:39,918 INFO Patient folders discovered: 10
+2026-12-10 16:30:39,918 INFO Processing patient folder 0174R0141126V004030 felicia arzetti
+2026-12-10 16:30:39,919 INFO Patient 0174R0141126V004030 felicia arzetti found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:39,928 INFO Patient 0174R0141126V004030 felicia arzetti copied 345.pdf to working PDF 0174R0141126V004030.pdf
+2026-12-10 16:30:39,989 INFO Patient 0174R0141126V004030 felicia arzetti PDF 2.pdf contains 3 pages
+2026-12-10 16:30:39,989 INFO Patient 0174R0141126V004030 felicia arzetti 4-prefixed support PDFs: []
+2026-12-10 16:30:39,993 INFO Patient 0174R0141126V004030 felicia arzetti summary page found at 3
+2026-12-10 16:30:39,993 INFO Patient 0174R0141126V004030 felicia arzetti inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:40,028 INFO Patient 0174R0141126V004030 felicia arzetti completed successfully
+2026-12-10 16:30:40,028 INFO Processing patient folder 0174R0141126V004184 hasyim
+2026-12-10 16:30:40,028 WARNING Patient 0174R0141126V004184 hasyim has no PDF with base name 2; continuing without it
+2026-12-10 16:30:40,056 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:40,066 INFO Patient 0174R0141126V004184 hasyim copied 345.pdf to working PDF 0174R0141126V004184.pdf
+2026-12-10 16:30:40,215 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141126V004184 hasyim/0174R0141126V004184.pdf page 7
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:30:40,254 INFO Patient 0174R0141126V004184 hasyim 4-prefixed support PDFs: []
+2026-12-10 16:30:40,259 INFO Patient 0174R0141126V004184 hasyim summary page found at 3
+2026-12-10 16:30:40,380 INFO Patient 0174R0141126V004184 hasyim completed successfully
+2026-12-10 16:30:40,380 INFO Processing patient folder 0174R0141226V000022 mona alatas
+2026-12-10 16:30:40,380 INFO Patient 0174R0141226V000022 mona alatas found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:40,385 INFO Patient 0174R0141226V000022 mona alatas copied 345.pdf to working PDF 0174R0141226V000022.pdf
+2026-12-10 16:30:40,552 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000022 mona alatas/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:30:40,553 INFO Patient 0174R0141226V000022 mona alatas PDF 2.pdf contains 3 pages
+2026-12-10 16:30:40,553 INFO Patient 0174R0141226V000022 mona alatas 4-prefixed support PDFs: []
+2026-12-10 16:30:40,557 INFO Patient 0174R0141226V000022 mona alatas summary page found at 3
+2026-12-10 16:30:40,557 INFO Patient 0174R0141226V000022 mona alatas inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:40,591 INFO Patient 0174R0141226V000022 mona alatas completed successfully
+2026-12-10 16:30:40,591 INFO Processing patient folder 0174R0141226V000047 supartinah
+2026-12-10 16:30:40,592 INFO Patient 0174R0141226V000047 supartinah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:40,595 INFO Patient 0174R0141226V000047 supartinah copied 345.pdf to working PDF 0174R0141226V000047.pdf
+2026-12-10 16:30:40,730 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000047 supartinah/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:30:40,731 INFO Patient 0174R0141226V000047 supartinah PDF 2.pdf contains 3 pages
+2026-12-10 16:30:40,731 INFO Patient 0174R0141226V000047 supartinah 4-prefixed support PDFs: []
+2026-12-10 16:30:40,734 INFO Patient 0174R0141226V000047 supartinah summary page found at 3
+2026-12-10 16:30:40,734 INFO Patient 0174R0141226V000047 supartinah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:40,764 INFO Patient 0174R0141226V000047 supartinah completed successfully
+2026-12-10 16:30:40,764 INFO Processing patient folder 0174R0141226V000050 kartimah
+2026-12-10 16:30:40,764 INFO Patient 0174R0141226V000050 kartimah found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:40,768 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:40,772 INFO Patient 0174R0141226V000050 kartimah copied 345.pdf to working PDF 0174R0141226V000050.pdf
+2026-12-10 16:30:40,833 INFO Patient 0174R0141226V000050 kartimah PDF 2.pdf contains 3 pages
+2026-12-10 16:30:40,833 INFO Patient 0174R0141226V000050 kartimah 4-prefixed support PDFs: []
+2026-12-10 16:30:40,838 INFO Patient 0174R0141226V000050 kartimah summary page found at 3
+2026-12-10 16:30:40,838 INFO Patient 0174R0141226V000050 kartimah inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:40,893 INFO Patient 0174R0141226V000050 kartimah completed successfully
+2026-12-10 16:30:40,893 INFO Processing patient folder 0174R0141226V000149 warnoto
+2026-12-10 16:30:40,893 INFO Patient 0174R0141226V000149 warnoto found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:40,897 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:40,897 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:40,901 INFO Patient 0174R0141226V000149 warnoto copied 345.pdf to working PDF 0174R0141226V000149.pdf
+2026-12-10 16:30:41,055 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000149 warnoto/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:30:41,056 INFO Patient 0174R0141226V000149 warnoto PDF 2.pdf contains 3 pages
+2026-12-10 16:30:41,056 INFO Patient 0174R0141226V000149 warnoto 4-prefixed support PDFs: ['4 echo.pdf']
+2026-12-10 16:30:41,062 INFO Patient 0174R0141226V000149 warnoto summary page found at 3
+2026-12-10 16:30:41,062 INFO Patient 0174R0141226V000149 warnoto inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:41,062 INFO Patient 0174R0141226V000149 warnoto inserted 3 support pages before billing page 7
+2026-12-10 16:30:41,113 INFO Patient 0174R0141226V000149 warnoto completed successfully
+2026-12-10 16:30:41,113 INFO Processing patient folder 0174R0141226V000214 bagus wijayanto
+2026-12-10 16:30:41,113 WARNING Patient 0174R0141226V000214 bagus wijayanto has no PDF with base name 2; continuing without it
+2026-12-10 16:30:41,115 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:41,116 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:41,118 INFO Patient 0174R0141226V000214 bagus wijayanto copied 345.pdf to working PDF 0174R0141226V000214.pdf
+2026-12-10 16:30:41,152 INFO Patient 0174R0141226V000214 bagus wijayanto 4-prefixed support PDFs: []
+2026-12-10 16:30:41,155 INFO Patient 0174R0141226V000214 bagus wijayanto summary page found at 3
+2026-12-10 16:30:41,200 INFO Patient 0174R0141226V000214 bagus wijayanto completed successfully
+2026-12-10 16:30:41,200 INFO Processing patient folder 0174R0141226V000222 najla ainun
+2026-12-10 16:30:41,200 INFO Patient 0174R0141226V000222 najla ainun found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:41,256 INFO Patient 0174R0141226V000222 najla ainun copied 345.pdf to working PDF 0174R0141226V000222.pdf
+2026-12-10 16:30:41,392 ERROR OCR failed for /home/itsupport/aplikasi/simpel_merger/0174R0141226V000222 najla ainun/2.pdf page 3
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 99, in page_text
+    result = pytesseract.image_to_string(image, lang="ind+eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'tesseract'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/itsupport/aplikasi/simpel_merger/simpel_merger.py", line 101, in page_text
+    result = pytesseract.image_to_string(image, lang="eng")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+  File "/home/itsupport/aplikasi/simpel_merger/venv/lib/python3.12/site-packages/pytesseract/pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-10 16:30:41,393 INFO Patient 0174R0141226V000222 najla ainun PDF 2.pdf contains 3 pages
+2026-12-10 16:30:41,393 INFO Patient 0174R0141226V000222 najla ainun 4-prefixed support PDFs: ['4. ctg.pdf', '4. partograf.pdf']
+2026-12-10 16:30:41,402 INFO Patient 0174R0141226V000222 najla ainun summary page found at 3
+2026-12-10 16:30:41,402 INFO Patient 0174R0141226V000222 najla ainun inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:41,402 INFO Patient 0174R0141226V000222 najla ainun inserted 2 support pages before billing page 7
+2026-12-10 16:30:41,439 INFO Patient 0174R0141226V000222 najla ainun completed successfully
+2026-12-10 16:30:41,439 INFO Processing patient folder 0174R0141226V000255 anindya ratifa
+2026-12-10 16:30:41,439 INFO Patient 0174R0141226V000255 anindya ratifa found base-name-2 PDFs: ['2.pdf']
+2026-12-10 16:30:41,441 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:41,443 INFO Patient 0174R0141226V000255 anindya ratifa copied 345.pdf to working PDF 0174R0141226V000255.pdf
+2026-12-10 16:30:41,488 INFO Patient 0174R0141226V000255 anindya ratifa PDF 2.pdf contains 3 pages
+2026-12-10 16:30:41,488 INFO Patient 0174R0141226V000255 anindya ratifa 4-prefixed support PDFs: []
+2026-12-10 16:30:41,491 INFO Patient 0174R0141226V000255 anindya ratifa summary page found at 3
+2026-12-10 16:30:41,491 INFO Patient 0174R0141226V000255 anindya ratifa inserted 3 pages from base-name-2 PDFs before summary page 3
+2026-12-10 16:30:41,522 INFO Patient 0174R0141226V000255 anindya ratifa completed successfully
+2026-12-10 16:30:41,523 INFO Processing patient folder 0174R0141226V000354 rizki dwi ardi
+2026-12-10 16:30:41,523 WARNING Patient 0174R0141226V000354 rizki dwi ardi has no PDF with base name 2; continuing without it
+2026-12-10 16:30:41,525 WARNING Xref table not zero-indexed. ID numbers for objects will be corrected.
+2026-12-10 16:30:41,527 INFO Patient 0174R0141226V000354 rizki dwi ardi copied 345.pdf to working PDF 0174R0141226V000354.pdf
+2026-12-10 16:30:41,560 INFO Patient 0174R0141226V000354 rizki dwi ardi 4-prefixed support PDFs: []
+2026-12-10 16:30:41,566 INFO Patient 0174R0141226V000354 rizki dwi ardi summary page found at 3
+2026-12-10 16:30:41,615 INFO Patient 0174R0141226V000354 rizki dwi ardi completed successfully
+2026-12-10 16:30:41,615 INFO SIMPEL MERGER finished | Total execution time: 1.70 seconds
