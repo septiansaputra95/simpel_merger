@@ -4995,3 +4995,17 @@ pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it
 2026-12-11 08:49:58,815 INFO Patient folders discovered: []
 2026-12-11 08:49:58,815 INFO Patient folders discovered: 0
 2026-12-11 08:49:58,815 INFO SIMPEL MERGER finished | Total execution time: 0.00 seconds
+2026-12-14 22:44:56,802 INFO SIMPEL MERGER started
+2026-12-14 22:44:56,803 INFO Application directory: /home/itsupport/aplikasi/simpel_merger
+2026-12-14 22:44:56,803 INFO Patient data directory: /home/itsupport/aplikasi/simpel_merger
+2026-12-14 22:44:56,803 INFO Skipped root folder __pycache__: excluded application/system directory
+2026-12-14 22:44:56,803 INFO Skipped root folder .aws: excluded application/system directory
+2026-12-14 22:44:56,803 INFO Skipped root folder venv: excluded application/system directory
+2026-12-14 22:44:56,803 INFO Skipped root folder .git: excluded application/system directory
+2026-12-14 22:44:56,803 INFO Skipped root folder .codex: excluded application/system directory
+2026-12-14 22:44:56,803 INFO Skipped root folder docs: excluded application/system directory
+2026-12-14 22:44:56,803 INFO Skipped root folder .agents: excluded application/system directory
+2026-12-14 22:44:56,804 INFO Skipped root folder sign: 345.pdf not found; not a patient folder
+2026-12-14 22:44:56,804 INFO Patient folders discovered: []
+2026-12-14 22:44:56,804 INFO Patient folders discovered: 0
+2026-12-14 22:44:56,804 INFO SIMPEL MERGER finished | Total execution time: 0.00 seconds
