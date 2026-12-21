@@ -17,7 +17,6 @@ from pypdf import PdfReader, PdfWriter
 
 from simpel_merger import (
     convert_images,
-    find_page,
     normalized,
     rename_images,
     scan_pdf,
@@ -33,7 +32,6 @@ ROOT_DIR = APP_DIR
 LOG_PATH = APP_DIR / "simpel_merger_rwj.log"
 EXCLUDED_DIRS = {"venv", "docs", "__pycache__", "build", "dist"}
 SEP_MARKERS = ("SURAT ELIGIBILTAS PESERTA", "SURAT ELEGIBILITAS PESERTA")
-CONTROL_MARKERS = ("SURAT RENCANA KONTROL",)
 SUMMARY_MARKERS = ("RINGKASAN RAWAT JALAN",)
 BILLING_MARKERS = ("DETAIL TAGIHAN OUTPATIENT",)
 PRINTED_MARKERS = ("DICETAK OLEH",)
@@ -143,12 +141,40 @@ def process_patient(patient_dir: Path, root_dir: Path) -> FolderReport:
         return report
 
     try:
-        # Scan every source PDF once. Pages are referenced by source reader and
-        # index so each source page is copied exactly once into the final writer.
+        # Read control PDFs separately so every page can be inserted as one block
+        # immediately before the detected summary page.
+        control_paths = sorted(
+            (path for path in main_sources if path.name.startswith("2")),
+            key=lambda item: (item.name.casefold(), item.name),
+        )
+        if control_paths:
+            logging.info("Patient %s: control sources detected: %s",
+                         patient_dir.name, [path.name for path in control_paths])
+            report.ok(f"PDF Surat Kontrol terdeteksi: {[path.name for path in control_paths]}")
+        else:
+            logging.info("Patient %s: no PDF source beginning with 2", patient_dir.name)
+            report.warning("PDF Surat Kontrol berawalan 2 tidak ditemukan; proses dilanjutkan")
+
+        # Scan non-control sources normally. A malformed control PDF is isolated
+        # and reported without preventing other patient documents from merging.
         source_docs: list[tuple[Path, PdfReader, list[str]]] = []
-        for path in main_sources:
+        for path in (p for p in main_sources if not p.name.startswith("2")):
             reader, texts = scan_pdf(path, report)
             source_docs.append((path, reader, texts))
+
+        control_docs: list[tuple[Path, PdfReader, list[str]]] = []
+        for path in control_paths:
+            try:
+                reader, texts = scan_pdf(path, report)
+                if not reader.pages:
+                    raise ValueError("PDF tidak memiliki halaman")
+                control_docs.append((path, reader, texts))
+                logging.info("Patient %s: control PDF valid: %s (%d pages)",
+                             patient_dir.name, path.name, len(reader.pages))
+                report.ok(f"PDF Surat Kontrol valid: {path.name} ({len(reader.pages)} halaman)")
+            except Exception as exc:
+                logging.exception("Patient %s: invalid control PDF %s", patient_dir.name, path.name)
+                report.warning(f"PDF Surat Kontrol tidak dapat dibaca ({path.name}): {exc}; dilewati")
 
         # Refresh the support set after image conversion, then use filename order.
         _, support_paths = _pdf_sources(patient_dir, final_path)
@@ -158,12 +184,15 @@ def process_patient(patient_dir: Path, root_dir: Path) -> FolderReport:
             support_docs.append((path, reader, texts))
 
         main_records: list[tuple[PdfReader, int, str, Path]] = []
+        control_records: list[tuple[PdfReader, int, str, Path]] = []
         support_records: list[tuple[PdfReader, int, str, Path]] = []
         for path, reader, texts in source_docs:
             main_records.extend((reader, i, text, path) for i, text in enumerate(texts))
+        for path, reader, texts in control_docs:
+            control_records.extend((reader, i, text, path) for i, text in enumerate(texts))
         for path, reader, texts in support_docs:
             support_records.extend((reader, i, text, path) for i, text in enumerate(texts))
-        all_records = main_records + support_records
+        all_records = main_records + control_records + support_records
 
         def record_match(markers: tuple[str, ...], records: list[tuple[PdfReader, int, str, Path]]):
             for record in records:
@@ -173,20 +202,19 @@ def process_patient(patient_dir: Path, root_dir: Path) -> FolderReport:
             return None
 
         sep = record_match(SEP_MARKERS, all_records)
-        control = record_match(CONTROL_MARKERS, all_records)
-        summary = record_match(SUMMARY_MARKERS, all_records)
+        # The insertion target must be a non-control page. Otherwise a marker
+        # printed inside a control attachment could move that page out of its block.
+        summary = record_match(SUMMARY_MARKERS, main_records + support_records)
         if sep is None:
             report.error("Halaman Surat Eligibilitas Peserta tidak ditemukan")
         else:
             report.ok("SEP ditemukan")
-        if control is None:
-            report.warning("Surat Kontrol tidak ditemukan; proses dilanjutkan")
-        else:
-            report.ok("Surat Kontrol ditemukan")
         if summary is None:
             report.error("Halaman Ringkasan Rawat Jalan tidak ditemukan")
         else:
-            report.ok("Ringkasan Rawat Jalan ditemukan")
+            report.ok(f"Ringkasan Rawat Jalan ditemukan pada {summary[3].name}, halaman {summary[1] + 1}")
+            logging.info("Patient %s: summary marker at %s page %d",
+                         patient_dir.name, summary[3].name, summary[1] + 1)
 
         billing_start = record_match(BILLING_MARKERS, all_records)
         billing_records: list[tuple[PdfReader, int, str, Path]] = []
@@ -215,9 +243,15 @@ def process_patient(patient_dir: Path, root_dir: Path) -> FolderReport:
 
         selected: list[tuple[PdfReader, int, str, Path]] = [sep]
         selected_keys = {(id(sep[0]), sep[1])}
-        if control is not None and (id(control[0]), control[1]) not in selected_keys:
-            selected.append(control)
-            selected_keys.add((id(control[0]), control[1]))
+        for record in control_records:
+            key = (id(record[0]), record[1])
+            if key not in selected_keys and key not in billing_page_keys:
+                selected.append(record)
+                selected_keys.add(key)
+        if control_records:
+            report.ok(f"{len(control_records)} halaman Surat Kontrol disisipkan sebelum Ringkasan Rawat Jalan")
+            logging.info("Patient %s: inserted %d control pages before summary page %d",
+                         patient_dir.name, len(control_records), summary[1] + 1)
         if summary is not None and (id(summary[0]), summary[1]) not in selected_keys:
             selected.append(summary)
             selected_keys.add((id(summary[0]), summary[1]))
