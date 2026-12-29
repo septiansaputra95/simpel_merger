@@ -23,6 +23,7 @@ MARKER_RE = re.compile(r"tanda\s*tangan\s*&\s*nama\s*jelas\s*dokter", re.I)
 DOCTOR_RE = re.compile(r"^\s*[\(\[]?\s*dr\.?\s+[\w'’-]+(?:[\s,.'’()-]+[\w'’()-]+){0,9}", re.I)
 OUTPUT_SUFFIX = "_signed"
 OPTIMIZED_SUFFIX = "_signed_optimized"
+CURRENT_OUTPUT_SUFFIX = "_signed_06"
 
 
 @dataclass
@@ -254,22 +255,104 @@ def calculate_signature_area(page: fitz.Page, area: DoctorArea) -> tuple[Signatu
     if upper is None:
         return None, "tidak ditemukan teks batas atas yang dekat dan sejajar"
     upper_text, upper_rect = upper
-    # PyMuPDF text coordinates use a top-left origin with Y increasing downward.
-    available_height = area.name_rect.y0 - upper_rect.y1
-    x0 = max(upper_rect.x0, area.name_rect.x0, page.rect.x0)
-    x1 = min(upper_rect.x1, area.name_rect.x1, page.rect.x1)
+    # PyMuPDF uses a top-left origin with Y increasing downward. The combined
+    # signature zone spans the related date/name/marker group, so the signature
+    # can cross a controlled portion of the name while remaining above marker.
+    available_height = area.marker_rect.y0 - upper_rect.y1
+    x0 = max(page.rect.x0, min(upper_rect.x0, area.name_rect.x0, area.marker_rect.x0))
+    x1 = min(page.rect.x1, max(upper_rect.x1, area.name_rect.x1, area.marker_rect.x1))
     available_width = x1 - x0
     if available_height <= 0 or available_width <= 0:
         return None, (f"batas atas dan nama bertumpang tindih/tidak sejajar; upper={upper_rect}, "
                       f"nama={area.name_rect}, lebar={available_width:.2f}, tinggi={available_height:.2f}")
-    margin_x = min(available_width * .08, 3.0)
-    margin_y = min(available_height * .08, 2.0)
+    margin_x = min(available_width * .03, 3.0)
+    margin_y = min(available_height * .05, 2.0)
     candidate = fitz.Rect(x0 + margin_x, upper_rect.y1 + margin_y,
-                          x1 - margin_x, area.name_rect.y0 - margin_y)
+                          x1 - margin_x, area.marker_rect.y0 - margin_y)
     if candidate.width <= 0 or candidate.height <= 0:
         return None, (f"area hilang setelah margin; upper={upper_rect}, nama={area.name_rect}, "
                       f"kandidat={candidate}")
     return SignaturePlacement(upper_text, upper_rect, candidate, available_width, available_height), ""
+
+
+def name_readability(page: fitz.Page, name_rect: fitz.Rect, target: fitz.Rect,
+                     prepared: Image.Image, render_scale: float = 2.0) -> dict[str, object]:
+    """Estimate how much visible signature ink covers the rendered doctor-name glyphs."""
+    clip = fitz.Rect(name_rect) | fitz.Rect(target)
+    pix = page.get_pixmap(matrix=fitz.Matrix(render_scale, render_scale), clip=clip, alpha=False)
+    base = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    overlay_alpha = Image.new("L", base.size, 0)
+    resized = prepared.resize((max(1, round(target.width * render_scale)),
+                               max(1, round(target.height * render_scale))), Image.Resampling.LANCZOS)
+    alpha = resized.getchannel("A")
+    left = round(target.x0 * render_scale) - pix.x
+    top = round(target.y0 * render_scale) - pix.y
+    overlay_alpha.paste(alpha, (left, top))
+    base_luma = base.convert("L")
+    words = []
+    for word in page.get_text("words"):
+        text = word[4]
+        word_rect = fitz.Rect(word[:4])
+        if not word_rect.intersects(name_rect):
+            continue
+        x0 = max(0, round(word_rect.x0 * render_scale) - pix.x)
+        y0 = max(0, round(word_rect.y0 * render_scale) - pix.y)
+        x1 = min(pix.width, round(word_rect.x1 * render_scale) - pix.x)
+        y1 = min(pix.height, round(word_rect.y1 * render_scale) - pix.y)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        luma_crop = base_luma.crop((x0, y0, x1, y1))
+        alpha_crop = overlay_alpha.crop((x0, y0, x1, y1))
+        glyph = [value < 185 for value in luma_crop.tobytes()]
+        dark_pixels = sum(glyph)
+        if dark_pixels:
+            coverage = sum(alpha_value for alpha_value, is_glyph in zip(alpha_crop.tobytes(), glyph) if is_glyph) / (255 * dark_pixels)
+            words.append((text, round(coverage, 4)))
+        luma_crop.close()
+        alpha_crop.close()
+    resized.close()
+    alpha.close()
+    base_luma.close()
+    overlay_alpha.close()
+    base.close()
+    pix = None
+    if not words:
+        return {"readable": False, "average_ink_coverage": 1.0, "max_word_coverage": 1.0,
+                "word_coverage": [], "reason": "teks dokter tidak dapat dievaluasi dari render"}
+    average = sum(value for _, value in words) / len(words)
+    maximum = max(value for _, value in words)
+    # Keep most glyph pixels visible overall and in each word. This is a
+    # conservative render-based gate; it permits partial bbox overlap.
+    readable = average <= .22 and maximum <= .45
+    return {"readable": readable, "average_ink_coverage": round(average, 4),
+            "max_word_coverage": round(maximum, 4), "word_coverage": words,
+            "reason": "signature alpha coverage of rendered glyph pixels"}
+
+
+def choose_signature_target(page: fitz.Page, area: DoctorArea, placement: SignaturePlacement,
+                            prepared: Image.Image) -> tuple[fitz.Rect | None, dict[str, object]]:
+    """Try maximum-size targets with progressively smaller name overlap."""
+    box = placement.candidate_rect
+    best_failure: dict[str, object] = {}
+    # The allowed overlap is relative to the measured name height; every
+    # candidate is rendered and scored before it can be inserted.
+    for overlap_fraction in (.50, .40, .30, .20, .10, 0.0):
+        bottom = min(box.y1, area.name_rect.y0 + area.name_rect.height * overlap_fraction)
+        safe_top = box.y0
+        available_height = bottom - safe_top
+        if available_height <= 0:
+            continue
+        scale = min(box.width / prepared.width, available_height / prepared.height)
+        width, height = prepared.width * scale, prepared.height * scale
+        target = fitz.Rect((box.x0 + box.x1 - width) / 2, bottom - height,
+                           (box.x0 + box.x1 + width) / 2, bottom)
+        report = name_readability(page, area.name_rect, target, prepared)
+        report.update({"allowed_overlap_fraction": overlap_fraction, "scale": scale,
+                       "target_size": (width, height), "target": str(target)})
+        best_failure = report
+        if report["readable"]:
+            return target, report
+    return None, best_failure
 
 
 def prepare_signature_image(image_path: Path, alpha_threshold: int = 12) -> tuple[Image.Image, dict[str, object]]:
@@ -358,13 +441,17 @@ def insert_signature(page: fitz.Page, area: DoctorArea, image_path: Path) -> boo
         return False
     image_width, image_height = image.size
     ratio = image_width / max(1, image_height)
-    # Fit the cropped ink plus transparent padding, so visible pixels use the
-    # available space rather than being scaled by a mostly empty source canvas.
-    scale = min(box.width / image_width, box.height / image_height)
-    width, height = image_width * scale, image_height * scale
-    x0 = box.x0 + (box.width - width) / 2
-    y0 = box.y0 + (box.height - height) / 2
-    target = fitz.Rect(x0, y0, x0 + width, y0 + height)
+    target, readability = choose_signature_target(page, area, placement, image)
+    if target is None:
+        logging.warning("Ukuran/posisi aman tidak ditemukan PDF=%s halaman=%d dokter=%r PNG=%s area=%s "
+                        "evaluasi_keterbacaan=%s; tidak disisipkan",
+                        area.pdf_path.name if area.pdf_path else "?", area.page_index + 1,
+                        area.name, image_path.name, box, readability)
+        image.close()
+        return False
+    scale = target.width / image_width
+    width, height = target.width, target.height
+    x0, y0 = target.x0, target.y0
     pad = int(metadata["padding"])
     ink_width, ink_height = metadata["ink_size"]
     visual_rect = fitz.Rect(x0 + pad * scale, y0 + pad * scale,
@@ -379,20 +466,21 @@ def insert_signature(page: fitz.Page, area: DoctorArea, image_path: Path) -> boo
         "visible_ink_inside_candidate": box.contains(visual_rect),
         "inside_page": page_bounds.contains(target),
         "no_upper_overlap": not target.intersects(placement.upper_rect),
-        "no_name_overlap": not target.intersects(area.name_rect),
         "no_marker_overlap": not target.intersects(area.marker_rect),
         "no_other_text_overlap": not other_overlaps,
         "aspect_ratio_preserved": abs((width / max(height, 1e-9)) - ratio) < 1e-6,
+        "name_readable_after_render_estimate": bool(readability["readable"]),
     }
     logging.info("PNG visual %s PNG=%s asli=%s alpha=%s metode=%s bbox_tinta=%s tinta_crop=%s "
                  "padding=%d prepared=%dx%d area=%.2fx%.2f scale=%.6f visual_final=%.2fx%.2f "
                  "canvas_pdf=%.2fx%.2f target=%s visual_bbox=%s upper=%r upper_bbox=%s name_bbox=%s "
-                 "marker_bbox=%s checks=%s other_overlaps=%s sistem=PyMuPDF top-left, Y bertambah ke bawah",
+                 "marker_bbox=%s name_bbox_overlap=%s keterbacaan=%s checks=%s other_overlaps=%s "
+                 "sistem=PyMuPDF top-left, Y bertambah ke bawah",
                  prefix, image_path.name, metadata["original_size"], metadata["has_alpha"], metadata["method"],
                  metadata["visible_bbox"], metadata["ink_size"], pad, image_width, image_height,
                  box.width, box.height, scale, visual_rect.width, visual_rect.height, width, height,
                  target, visual_rect, placement.upper_text, placement.upper_rect, area.name_rect,
-                 area.marker_rect, checks, other_overlaps)
+                 area.marker_rect, target & area.name_rect, readability, checks, other_overlaps)
     if min(visual_rect.width, visual_rect.height) < 12:
         logging.warning("Tinta tanda tangan terlalu kecil %s PNG=%s tinta=%.2fx%.2f pt area=%s",
                         prefix, image_path.name, visual_rect.width, visual_rect.height, box)
@@ -419,7 +507,7 @@ def scan_target_pdfs() -> list[Path]:
 
 
 def process_pdf(source: Path, candidates: list[tuple[Path, str]]) -> Path | None:
-    output = source.with_name(f"{source.stem}{OPTIMIZED_SUFFIX}.pdf")
+    output = source.with_name(f"{source.stem}{CURRENT_OUTPUT_SUFFIX}.pdf")
     if output.exists():
         logging.warning("Lewati %s: output sudah ada, pertahankan hasil sebelumnya", source.name)
         return None
